@@ -25,4 +25,10 @@ describe("useNav", () => {
     expect(useNav.getState().currentRoom).toBe("kitchen");
     expect(useNav.getState().target).toBeNull();
   });
+  it("reset clears building so a remount re-inits from scratch", () => {
+    useNav.getState().goTo("kitchen");
+    useNav.getState().reset();
+    expect(useNav.getState().building).toBeNull();
+    expect(useNav.getState().target).toBeNull();
+  });
 });

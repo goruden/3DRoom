@@ -15,7 +15,10 @@ export function Scene({
   className?: string;
 }) {
   const ready = useNav((s) => s.building?.id === building.id);
-  useEffect(() => useNav.getState().init(building), [building]);
+  useEffect(() => {
+    useNav.getState().init(building);
+    return () => useNav.getState().reset();
+  }, [building]);
 
   return (
     <div className={className}>

@@ -7,6 +7,7 @@ interface Nav {
   currentRoom: string;
   target: string | null;
   init(b: Building): void;
+  reset(): void;
   goTo(roomId: string): void;
   arrived(roomId: string): void;
 }
@@ -16,6 +17,7 @@ export const useNav = create<Nav>((set, get) => ({
   currentRoom: "",
   target: null,
   init: (b) => set({ building: b, currentRoom: b.rooms[0].id, target: null }),
+  reset: () => set({ building: null, currentRoom: "", target: null }),
   goTo: (roomId) => {
     const { building, currentRoom } = get();
     if (!building || roomId === currentRoom) return;

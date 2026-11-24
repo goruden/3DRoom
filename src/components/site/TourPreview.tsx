@@ -15,7 +15,7 @@ export function TourPreview({ buildingId, className = "" }: { buildingId: string
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    const io = new IntersectionObserver(([e]) => setVisible(e.isIntersecting), { threshold: 0.2 });
+    const io = new IntersectionObserver(([e]) => e.isIntersecting && setVisible(true), { threshold: 0.2 });
     io.observe(el);
     return () => io.disconnect();
   }, []);
