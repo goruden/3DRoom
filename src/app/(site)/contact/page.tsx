@@ -1,7 +1,7 @@
 import { Section } from "@/components/site/Section";
 import { ContactForm } from "@/components/site/ContactForm";
 
-export const metadata = { title: "Contact — Nexora" };
+export const metadata = { title: "Contact" };
 
 export default function ContactPage() {
   return (

@@ -10,8 +10,8 @@ export interface Listing {
   area: number;
   location: string;
   type: PropertyType;
-  /** id of a Building in the registry; enables the 3D tour */
-  tourId?: string;
+  /** which tour to show: 3D model room or 360 photo tour */
+  tour?: { kind: "3d" | "pano"; id: string; label: string };
   /** cover placeholder instead of a photo */
   gradient: [string, string];
 }

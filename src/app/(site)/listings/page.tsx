@@ -2,7 +2,7 @@ import { Section } from "@/components/site/Section";
 import { ListingFilters } from "@/components/site/ListingFilters";
 import { listings } from "@/listings/data";
 
-export const metadata = { title: "Listings — Nexora" };
+export const metadata = { title: "Listings" };
 
 export default function ListingsPage() {
   return (

@@ -2,10 +2,22 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Section } from "@/components/site/Section";
 import { TourPreview } from "@/components/site/TourPreview";
+import type { Metadata } from "next";
 import { getListing, hasTour, listings } from "@/listings/data";
 
 export function generateStaticParams() {
   return listings.map((l) => ({ id: l.id }));
+}
+
+export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
+  const { id } = await params;
+  const l = getListing(id);
+  if (!l) return {};
+  return {
+    title: l.title,
+    description: `${l.title} in ${l.location}: ${l.beds} bd, ${l.baths} ba, ${l.area} m². Take the virtual tour.`,
+    alternates: { canonical: `/listings/${l.id}` },
+  };
 }
 
 export default async function ListingPage({ params }: { params: Promise<{ id: string }> }) {
@@ -46,9 +58,9 @@ export default async function ListingPage({ params }: { params: Promise<{ id: st
         Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore
         magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip.
       </p>
-      <h2 className="mb-4 mt-12 text-2xl font-semibold">Experience it in 3D</h2>
+      <h2 className="mb-4 mt-12 text-2xl font-semibold">Take the virtual tour</h2>
       {tour ? (
-        <TourPreview buildingId={l.tourId!} className="h-[420px] md:h-[520px]" />
+        <TourPreview kind={l.tour!.kind} buildingId={l.tour!.id} className="h-[420px] md:h-[520px]" />
       ) : (
         <div className="glass rounded-3xl p-10 text-center text-muted">3D tour coming soon for this property.</div>
       )}

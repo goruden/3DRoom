@@ -12,8 +12,8 @@ describe("listings", () => {
   it("getListing returns undefined for unknown id", () => {
     expect(getListing("nope")).toBeUndefined();
   });
-  it("hasTour is false when tourId is not a registered building", () => {
-    const ghost: Listing = { ...listings[0], tourId: "ghost" };
+  it("hasTour is false when tour id is not a registered building", () => {
+    const ghost: Listing = { ...listings[0], tour: { kind: "3d", id: "ghost", label: "x" } };
     expect(hasTour(ghost)).toBe(false);
   });
 });
@@ -22,10 +22,9 @@ describe("filterListings", () => {
   it("default filters return everything", () => {
     expect(filterListings(listings, all)).toHaveLength(listings.length);
   });
-  it("tourOnly returns exactly the demo-tour listing", () => {
+  it("tourOnly returns exactly the three tour listings", () => {
     const r = filterListings(listings, { ...all, tourOnly: true });
-    expect(r).toHaveLength(1);
-    expect(r[0].tourId).toBe("demo");
+    expect(r.map((l) => l.tour?.kind)).toEqual(["3d", "pano", "pano"]);
   });
   it("type filter keeps only that type", () => {
     const r = filterListings(listings, { ...all, type: "villa" });

@@ -14,7 +14,7 @@ export function ListingCard({ listing: l }: { listing: Listing }) {
       >
         {hasTour(l) && (
           <span className="absolute left-3 top-3 rounded-full bg-black/60 px-3 py-1 text-xs font-medium backdrop-blur">
-            ● 3D tour
+            ● {l.tour!.label}
           </span>
         )}
       </div>

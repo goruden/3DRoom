@@ -1,6 +1,7 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import { siteName, siteUrl } from "@/lib/site";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -12,10 +13,17 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const description = "Walk through your next home in 3D and 360° before you ever visit.";
+
 export const metadata: Metadata = {
-  title: "Nexora — Experience homes in 3D",
-  description: "Walk through your next home in 3D before you ever visit.",
+  metadataBase: new URL(siteUrl),
+  title: { default: `${siteName} — Experience homes in 3D`, template: `%s — ${siteName}` },
+  description,
+  openGraph: { type: "website", siteName, title: `${siteName} — Experience homes in 3D`, description },
+  twitter: { card: "summary_large_image" },
 };
+
+export const viewport: Viewport = { themeColor: "#000000" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (

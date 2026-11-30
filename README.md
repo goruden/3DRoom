@@ -1,36 +1,34 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Nexora — virtual property tours
 
-## Getting Started
+Next.js 16 site for property listings with three tour types:
 
-First, run the development server:
+| Type | Source | Viewer |
+|---|---|---|
+| 3D model rooms | `src/buildings/` | react-three-fiber (`Scene`) |
+| 360° photos | `src/buildings/pano/photo.ts` | Photo Sphere Viewer (`PanoTour`) |
+| 360° sample | `src/buildings/pano/sample.ts` | Photo Sphere Viewer (`PanoTour`) |
+
+## Develop
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev        # http://localhost:3000
+npm run lint && npm run typecheck && npm test && npm run build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Configure
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Copy `.env.example` to `.env.local`.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `NEXT_PUBLIC_SITE_URL` — public origin, used for canonical URLs, sitemap, robots.
+- `CONTACT_WEBHOOK_URL` — `/api/contact` forwards `{name,email,message,receivedAt}` as JSON POST here. Without it the form returns 503.
 
-## Learn More
+## Add content
 
-To learn more about Next.js, take a look at the following resources:
+- **Listing:** add to `src/listings/data.ts`; set `tour: { kind, id, label }` to attach a tour.
+- **360° tour:** add a `PanoBuilding` under `src/buildings/pano/`, register it in `registry.ts`. Images are equirectangular 2:1 (4096×2048 recommended, WebP/JPG), put in `public/`. `links[].yaw` is degrees from image centre where the door arrow sits. Non-2:1 images need `crop`.
+- **3D building:** see `src/buildings/types.ts` and `demo/building.ts`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Deploy
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Any Node 20.9+ host (`npm run build && npm start`) or Vercel. CI runs lint, typecheck, tests, build (`.github/workflows/ci.yml`).

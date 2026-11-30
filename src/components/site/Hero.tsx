@@ -24,7 +24,7 @@ export function Hero() {
             </Link>
           </div>
         </div>
-        <TourPreview buildingId="demo" className="reveal h-[360px] md:h-[440px]" />
+        <TourPreview kind="3d" buildingId="demo" className="reveal h-[360px] md:h-[440px]" />
       </div>
     </div>
   );

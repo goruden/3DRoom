@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Section } from "@/components/site/Section";
 
-export const metadata = { title: "How it works — Nexora" };
+export const metadata = { title: "How it works" };
 
 const steps = [
   ["Experience", "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Walk through every room in immersive 3D."],
