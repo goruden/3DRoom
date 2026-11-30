@@ -24,11 +24,21 @@ export interface PanoRoom {
   panorama: string;
   /** only for images that are not a full 2:1 sphere */
   crop?: PanoCrop;
+  /** position on the floor plan image, in image pixels */
+  plan?: { x: number; y: number };
   links: PanoLink[];
+}
+
+/** Top-down floor plan image. Up = yaw 0, right = yaw 90. */
+export interface FloorPlan {
+  image: string;
+  width: number;
+  height: number;
 }
 
 export interface PanoBuilding {
   id: string;
   name: string;
+  floorPlan?: FloorPlan;
   rooms: PanoRoom[];
 }
