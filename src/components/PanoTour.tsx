@@ -53,7 +53,7 @@ export function PanoTour({
             [
               VirtualTourPlugin,
               {
-                renderMode: "3d",
+                renderMode: "2d",
                 preload: true,
                 startNodeId: building.rooms[0].id,
                 nodes: building.rooms.map((r) => ({
